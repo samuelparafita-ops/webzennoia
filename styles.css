@@ -37,6 +37,7 @@ body {
   font-size: 16px;
   font-weight: 300;
   line-height: 1.7;
+  overflow-wrap: break-word;
 }
 
 img,
@@ -219,6 +220,7 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   min-height: 72px;
 }
 
@@ -226,19 +228,21 @@ p {
   position: relative;
   z-index: 70;
   display: inline-flex;
+  min-width: 0;
   align-items: center;
   gap: 10px;
   text-decoration: none;
 }
 
 .brand-logo {
-  width: auto;
-  height: 46px;
-  border-radius: 999px;
+  width: 68px;
+  height: auto;
+  flex: 0 0 auto;
 }
 
 .brand-text {
   display: grid;
+  min-width: 0;
   gap: 2px;
   line-height: 1;
 }
@@ -249,6 +253,7 @@ p {
   font-size: 1rem;
   font-weight: 500;
   letter-spacing: 0.12em;
+  white-space: nowrap;
 }
 
 .brand-subtitle {
@@ -257,6 +262,7 @@ p {
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .menu-toggle {
@@ -267,6 +273,7 @@ p {
   gap: 6px;
   width: 44px;
   height: 44px;
+  flex: 0 0 44px;
   align-items: center;
   justify-content: center;
   border: 0;
@@ -274,6 +281,7 @@ p {
   color: var(--color-green-dark);
   background: rgba(233, 226, 214, 0.78);
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .menu-toggle span {
@@ -302,20 +310,26 @@ p {
   inset: 0;
   z-index: 60;
   display: flex;
+  height: 100vh;
+  height: 100dvh;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 30px;
-  padding: 96px 24px 40px;
+  justify-content: flex-start;
+  gap: 24px;
+  padding: max(104px, calc(env(safe-area-inset-top) + 88px)) 24px max(32px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: rgba(233, 226, 214, 0.98);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: translateY(-10px);
-  transition: opacity 180ms ease, transform 180ms ease;
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
 }
 
 .nav-panel.is-open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
 }
@@ -895,39 +909,6 @@ p {
     --section-space: 96px;
   }
 
-  .menu-toggle {
-    display: none;
-  }
-
-  .nav-panel {
-    position: static;
-    flex-direction: row;
-    justify-content: flex-end;
-    gap: 22px;
-    padding: 0;
-    background: transparent;
-    opacity: 1;
-    pointer-events: auto;
-    transform: none;
-  }
-
-  .nav-links {
-    flex-direction: row;
-    gap: 18px;
-  }
-
-  .nav-links a {
-    font-family: var(--font-body);
-    font-size: 0.94rem;
-    font-weight: 500;
-    letter-spacing: 0;
-  }
-
-  .nav-cta {
-    padding-inline: 20px;
-    white-space: nowrap;
-  }
-
   .hero-grid {
     grid-template-columns: minmax(300px, 0.55fr) minmax(0, 0.45fr);
   }
@@ -972,6 +953,69 @@ p {
   }
 }
 
+/* ========= NAVEGACIÓN COMPACTA ========= */
+@media (max-width: 1119px) {
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  .nav-links {
+    width: min(100%, 320px);
+  }
+
+  .nav-links a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    text-align: center;
+  }
+
+  .nav-cta {
+    width: min(100%, 280px);
+  }
+}
+
+/* ========= NAVEGACIÓN ESCRITORIO ========= */
+@media (min-width: 1120px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav-panel {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 22px;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .nav-links {
+    flex-direction: row;
+    gap: 18px;
+  }
+
+  .nav-links a {
+    font-family: var(--font-body);
+    font-size: 0.94rem;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .nav-cta {
+    padding-inline: 20px;
+    white-space: nowrap;
+  }
+}
+
 /* ========= RESPONSIVE 1024 ========= */
 @media (min-width: 1024px) {
   .nav-links {
@@ -984,16 +1028,12 @@ p {
 }
 
 @media (max-width: 767px) {
-  body.menu-open {
-    overflow: hidden;
-  }
-
   .button {
     width: 100%;
   }
 
   .hero {
-    min-height: 560px;
+    min-height: min(560px, calc(100svh - 64px));
     padding: 70px 0 58px;
   }
 
@@ -1013,20 +1053,137 @@ p {
   }
 
   .hero h1 {
-    font-size: clamp(3.1rem, 14vw, 4.4rem);
+    font-size: clamp(2.65rem, 13vw, 4.4rem);
+    letter-spacing: 0.08em;
   }
 
   .hero-actions {
-    width: 100%;
+    width: min(100%, 280px);
+    margin: 0 auto;
   }
 
   .hero .button {
-    width: auto;
+    width: 100%;
   }
 
   .pilgrim-seal {
     width: 112px;
     height: 112px;
     font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding-inline: 18px;
+  }
+
+  .site-header,
+  .nav {
+    min-height: 64px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 58px;
+  }
+
+  .brand-title {
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+  }
+
+  .brand-subtitle {
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+  }
+
+  .menu-toggle {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+
+  .section-heading {
+    margin-bottom: 30px;
+  }
+
+  h2 {
+    font-size: 1.65rem;
+    letter-spacing: 0.08em;
+    overflow-wrap: anywhere;
+  }
+
+  .hero {
+    padding: 54px 0 46px;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+  }
+
+  .image-frame img {
+    min-height: 260px;
+  }
+
+  .service-card {
+    gap: 16px;
+    padding: 22px 20px;
+  }
+
+  .pilgrim-rates p {
+    gap: 14px;
+  }
+
+  .map-wrap iframe {
+    height: 320px;
+  }
+
+  .floating-socials {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+
+  .floating-social-link {
+    width: 52px;
+    height: 52px;
+  }
+
+  .floating-instagram svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .floating-whatsapp svg {
+    width: 29px;
+    height: 29px;
+  }
+
+  .cookie-banner {
+    right: 12px;
+    bottom: 80px;
+    left: 12px;
+    max-height: calc(100dvh - 104px);
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  .legal {
+    padding: 96px 16px 56px;
+  }
+
+  .legal-inner {
+    padding: 24px 18px;
+  }
+}
+
+@media (max-width: 359px) {
+  .brand-subtitle {
+    display: none;
   }
 }

@@ -32,6 +32,21 @@ if (menuToggle && navPanel) {
     const link = event.target.closest("a");
     if (link) closeMenu();
   });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+
+  const desktopNavigation = window.matchMedia("(min-width: 1120px)");
+  const syncNavigation = (event) => {
+    if (event.matches) closeMenu();
+  };
+
+  if (desktopNavigation.addEventListener) {
+    desktopNavigation.addEventListener("change", syncNavigation);
+  } else {
+    desktopNavigation.addListener(syncNavigation);
+  }
 }
 
 /* ========= SMOOTH SCROLL ========= */
@@ -64,13 +79,25 @@ const cookieBanner = document.getElementById("cookie-banner");
 const cookieAccept = document.getElementById("cookie-accept");
 const cookieStorageKey = "zentime_cookies_accepted";
 
-if (cookieBanner && localStorage.getItem(cookieStorageKey) !== "true") {
+function cookiesAccepted() {
+  try {
+    return localStorage.getItem(cookieStorageKey) === "true";
+  } catch {
+    return false;
+  }
+}
+
+if (cookieBanner && !cookiesAccepted()) {
   cookieBanner.hidden = false;
 }
 
 if (cookieAccept && cookieBanner) {
   cookieAccept.addEventListener("click", () => {
-    localStorage.setItem(cookieStorageKey, "true");
+    try {
+      localStorage.setItem(cookieStorageKey, "true");
+    } catch {
+      // El aviso puede cerrarse aunque el navegador bloquee el almacenamiento local.
+    }
     cookieBanner.hidden = true;
   });
 }
