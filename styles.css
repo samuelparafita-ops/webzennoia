@@ -164,6 +164,11 @@ p {
   transform: translateY(-1px);
 }
 
+.button:focus-visible {
+  outline: 3px solid var(--color-gold-strong);
+  outline-offset: 3px;
+}
+
 .button-primary {
   border: 1.5px solid var(--color-green-dark);
   color: var(--color-white);
@@ -456,6 +461,16 @@ p {
   max-width: 660px;
 }
 
+.about-closing {
+  margin-top: 22px;
+  margin-bottom: 0;
+  color: var(--color-gold-strong);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  font-style: italic;
+  font-weight: 500;
+}
+
 /* ========= SERVICIOS ========= */
 .services-grid {
   display: grid;
@@ -503,6 +518,49 @@ p {
   margin-bottom: 0;
 }
 
+.check-list {
+  display: grid;
+  gap: 7px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 24px;
+}
+
+.check-list li::before {
+  position: absolute;
+  top: 0.36em;
+  left: 3px;
+  width: 7px;
+  height: 12px;
+  border-right: 2px solid var(--color-gold-strong);
+  border-bottom: 2px solid var(--color-gold-strong);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.service-benefits {
+  margin: 18px 0 0;
+  font-size: 0.96rem;
+}
+
+.service-ideal {
+  margin: 20px 0 0;
+  padding-left: 13px;
+  border-left: 3px solid var(--color-gold-strong);
+  color: var(--color-text);
+  font-size: 0.96rem;
+  font-style: italic;
+}
+
+.service-ideal strong {
+  font-weight: 600;
+}
+
 .service-card .service-note {
   color: var(--color-gold-strong);
   font-family: Georgia, "Times New Roman", serif;
@@ -525,7 +583,9 @@ p {
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.08em;
+  line-height: 1.4;
   text-transform: uppercase;
+  white-space: normal;
 }
 
 .service-rates {
@@ -556,6 +616,44 @@ p {
   white-space: nowrap;
 }
 
+.session-includes {
+  width: min(100%, 900px);
+  margin: 38px auto 0;
+  padding: 30px;
+  border: 1px solid rgba(107, 142, 122, 0.2);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  background: rgba(233, 226, 214, 0.62);
+  box-shadow: var(--shadow-soft);
+}
+
+.session-includes h3 {
+  margin-bottom: 12px;
+  color: #314b3d;
+  font-size: 1.2rem;
+}
+
+.session-includes > p {
+  margin-bottom: 18px;
+}
+
+.session-includes-list {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.services-cta {
+  width: min(100%, 760px);
+  margin: 34px auto 0;
+  text-align: center;
+}
+
+.services-cta p {
+  margin-bottom: 18px;
+  color: var(--color-green-dark);
+  font-weight: 500;
+}
+
 /* ========= PEREGRINOS ========= */
 .pilgrims-section {
   background: var(--color-green-soft);
@@ -569,11 +667,6 @@ p {
 
 .pilgrims-copy {
   max-width: 760px;
-}
-
-.highlight-text {
-  color: #314b3d;
-  font-weight: 500;
 }
 
 .pilgrim-rates {
@@ -643,11 +736,6 @@ p {
   text-align: center;
   text-transform: uppercase;
   box-shadow: var(--shadow-soft);
-}
-
-.thanks {
-  margin-top: 22px;
-  font-size: 2.5rem;
 }
 
 /* ========= CONTACTO ========= */
@@ -1133,6 +1221,19 @@ p {
   .service-card {
     gap: 16px;
     padding: 22px 20px;
+  }
+
+  .service-pricing .rate-heading {
+    font-size: 0.72rem;
+  }
+
+  .session-includes {
+    margin-top: 28px;
+    padding: 24px 20px;
+  }
+
+  .services-cta {
+    margin-top: 28px;
   }
 
   .pilgrim-rates p {
