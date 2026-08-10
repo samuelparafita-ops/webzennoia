@@ -461,6 +461,16 @@ p {
   max-width: 660px;
 }
 
+.section-copy > p,
+.service-content > p,
+.pilgrims-copy > p:not(.camino),
+.session-includes > p {
+  hyphens: auto;
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+}
+
 .about-closing {
   margin-top: 22px;
   margin-bottom: 0;
